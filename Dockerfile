@@ -6,7 +6,6 @@ COPY package.json server.js ./
 COPY index.html products.html about.html admin.html ./
 COPY css ./css
 COPY js ./js
-COPY uploads ./uploads
 
 RUN mkdir -p /app/data /app/uploads
 
