@@ -1,0 +1,13 @@
+services:
+  atmosphero:
+    build: .
+    container_name: atmosphero-store
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - SESSION_SECRET=atmosphero-local-secret-change-in-production
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    restart: unless-stopped

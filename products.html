@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>პროდუქცია — Atmosphero</title>
+  <meta name="description" content="სამშენებლო ინსტრუმენტების კატალოგი: ელექტრო ხელსაწყოები, ხელის ინსტრუმენტები, საზომი ტექნიკა და უსაფრთხოება." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <span class="topbar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          თბილისი, წერეთლის გამზ. 116
+        </span>
+        <span class="topbar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          ორშ–შაბ: 09:30 – 19:00
+        </span>
+      </div>
+      <div class="topbar-group">
+        <a href="tel:+995322000000" class="topbar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +995 32 2 00 00 00
+        </a>
+        <a href="mailto:info@atmosphero.ge" class="topbar-item">info@atmosphero.ge</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">A</span>
+        <span class="logo-text">
+          <span class="logo-name">Atmosphero</span>
+          <span class="logo-sub">სამშენებლო ინსტრუმენტები</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav">
+        <a href="index.html" class="nav-link">მთავარი</a>
+        <a href="products.html" class="nav-link active">პროდუქცია</a>
+        <a href="about.html" class="nav-link">ჩვენ შესახებ</a>
+        <a href="admin.html" class="nav-link">ადმინი</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" data-open-cart>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>კალათა</span>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="მენიუ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">მთავარი</a>
+          <span>/</span>
+          <span>პროდუქცია</span>
+        </div>
+        <h1>პროდუქციის კატალოგი</h1>
+        <p>გაფილტრეთ კატეგორიის, ბრენდის ან ფასის მიხედვით და შეუკვეთეთ ონლაინ.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-pills" id="category-pills"></div>
+          <div class="toolbar-controls">
+            <input
+              type="search"
+              id="product-search"
+              class="search-input"
+              placeholder="ძიება (მაგ: ბურღი, BOSCH)..."
+              aria-label="პროდუქციის ძიება"
+            />
+            <select id="product-sort" class="sort-select" aria-label="დახარისხება">
+              <option value="default">დახარისხება: საწყისი</option>
+              <option value="price-asc">ფასი: ზრდადობით</option>
+              <option value="price-desc">ფასი: კლებადობით</option>
+              <option value="name-asc">დასახელებით (ა–ჰ)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="products-count" style="color:#71717a; font-size:0.86rem; margin-bottom:16px;"></p>
+
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom:14px;">
+            <span class="logo-mark">A</span>
+            <span class="logo-text">
+              <span class="logo-name">Atmosphero</span>
+              <span class="logo-sub">სამშენებლო ინსტრუმენტები</span>
+            </span>
+          </a>
+          <p style="font-size:0.88rem; max-width:340px;">
+            სამშენებლო ინსტრუმენტებისა და სამუშაო აღჭურვილობის სპეციალიზებული მაღაზია თბილისში.
+          </p>
+        </div>
+
+        <div>
+          <h4>გვერდები</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">მთავარი</a></li>
+            <li><a href="products.html">პროდუქცია</a></li>
+            <li><a href="about.html">ჩვენ შესახებ</a></li>
+            <li><a href="admin.html">ადმინ პანელი</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>საკონტაქტო ინფორმაცია</h4>
+          <ul class="footer-links">
+            <li>თბილისი, აკაკი წერეთლის გამზ. 116</li>
+            <li>+995 32 2 00 00 00</li>
+            <li>info@atmosphero.ge</li>
+            <li>ორშაბათი – შაბათი: 09:30 – 19:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Atmosphero. ყველა უფლება დაცულია.</span>
+        <span>სამშენებლო ინსტრუმენტების მაღაზია</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div class="overlay" id="product-overlay">
+    <div class="modal">
+      <button class="modal-close" data-close-modal aria-label="დახურვა">✕</button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-overlay" id="cart-overlay">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>კალათა</h2>
+        <button class="modal-close" data-close-modal aria-label="დახურვა">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="cart-items" id="cart-items-list"></div>
+      </div>
+      <div class="drawer-footer">
+        <div class="cart-total">
+          <span>სულ:</span>
+          <span id="cart-total-price">0 ₾</span>
+        </div>
+        <button class="btn btn-primary" id="cart-checkout-btn" style="width:100%;">შეკვეთის გაფორმება</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
