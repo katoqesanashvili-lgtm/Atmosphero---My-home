@@ -5,9 +5,9 @@ const crypto = require("crypto");
 
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
-const DATA_DIR = path.join(ROOT_DIR, "data");
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT_DIR, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
-const UPLOADS_DIR = path.join(ROOT_DIR, "uploads");
+const UPLOADS_DIR = process.env.UPLOADS_DIR || path.join(ROOT_DIR, "uploads");
 const TOKEN_SECRET = process.env.SESSION_SECRET || "atmosphero-change-this-secret-in-production";
 
 const DEFAULT_PRODUCTS = [
@@ -285,8 +285,10 @@ const MIME_TYPES = {
 
 function serveStatic(req, res, pathname) {
   const cleanPath = pathname === "/" ? "/index.html" : pathname;
-  const resolved = path.normalize(path.join(ROOT_DIR, cleanPath));
-  if (!resolved.startsWith(ROOT_DIR)) {
+  const resolved = cleanPath.startsWith("/uploads/")
+    ? path.join(UPLOADS_DIR, path.basename(cleanPath))
+    : path.normalize(path.join(ROOT_DIR, cleanPath));
+  if (!resolved.startsWith(ROOT_DIR) && !resolved.startsWith(UPLOADS_DIR)) {
     res.writeHead(403);
     res.end("Forbidden");
     return;
@@ -329,6 +331,9 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: "შეავსეთ ყველა ველი (პაროლი მინ. 6 სიმბოლო)." });
       }
       const db = readDb();
+      if (db.admins.length > 0) {
+        return sendJson(res, 403, { error: "ადმინისტრატორი უკვე რეგისტრირებულია. ახალი რეგისტრაცია დახურულია." });
+      }
       const normEmail = String(email).trim().toLowerCase();
       if (db.admins.some((a) => a.email === normEmail)) {
         return sendJson(res, 409, { error: "ამ ელფოსტით ადმინისტრატორი უკვე რეგისტრირებულია." });

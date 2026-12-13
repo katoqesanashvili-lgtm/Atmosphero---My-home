@@ -273,7 +273,13 @@
           try {
             const res = await fetch("/api/auth/status");
             const data = await res.json();
-            if (!data.hasAdmins) switchTab("register");
+            if (!data.hasAdmins) {
+              tabRegister.style.display = "block";
+              switchTab("register");
+            } else {
+              tabRegister.style.display = "none";
+              switchTab("login");
+            }
           } catch {}
         } else if (getLocalAdmins().length === 0) {
           switchTab("register");
